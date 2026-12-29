@@ -1,0 +1,23 @@
+name: Compilar plugin
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configurar
+        run: cmake -B build -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ModeTrack-Windows
+          path: build/ModeTrack_artefacts/Release/
+          if-no-files-found: error
